@@ -1,0 +1,20 @@
+# macOS and editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~
+
+# Source footage and temporary files
+/raw/
+/tmp/
+*.log
+
+# Local tooling
+node_modules/
+__pycache__/
+.venv/
+
+# Credentials
+.env
+.env.*

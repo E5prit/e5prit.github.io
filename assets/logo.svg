@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 103" width="750" height="206" role="img" aria-label="E5prit">
+<title>E5prit</title><g id="pinwheel" transform="translate(-16 -10) scale(.23)">
+<path d="M 272.78 249.48 L 256 80 A 176 176 0 0 1 347.99 105.96 Q 370.01 195.38 272.78 249.48 Z" fill="#FF6B4A" stroke="#FF6B4A" stroke-width="14" stroke-linejoin="round"/><path d="M 267.39 269.94 L 423.39 201.61 A 176 176 0 0 1 427.13 297.12 Q 348.88 345.69 267.39 269.94 Z" fill="#FF9F43" stroke="#FF9F43" stroke-width="14" stroke-linejoin="round"/><path d="M 246.26 271.14 L 359.45 398.39 A 176 176 0 0 1 269.77 431.46 Q 199.4 372.05 246.26 271.14 Z" fill="#FFC93C" stroke="#FFC93C" stroke-width="14" stroke-linejoin="round"/><path d="M 238.59 251.42 L 152.55 398.39 A 176 176 0 0 1 93.38 323.32 Q 128.14 238.03 238.59 251.42 Z" fill="#1FB5A6" stroke="#1FB5A6" stroke-width="14" stroke-linejoin="round"/><path d="M 254.98 238.03 L 88.61 201.61 A 176 176 0 0 1 141.73 122.14 Q 233.58 128.84 254.98 238.03 Z" fill="#3DA5F4" stroke="#3DA5F4" stroke-width="14" stroke-linejoin="round"/><circle cx="256" cy="256" r="34" fill="#fff"/><circle cx="256" cy="256" r="16" fill="#243040"/></g>
+  <!-- Original letter outlines for the preprint. All strokes are filled paths. -->
+  <g id="lettering" fill="#243040" transform="translate(105 0)">
+    <!-- Swash E -->
+    <path d="M45 31 C56 24 56 14 46 15 C36 16 25 25 25 35 C25 38 27 40 32 40 C40 37 47 37 47 41 C47 45 41 47 30 47 C20 50 13 58 13 66 C13 73 19 76 27 75 C38 74 48 67 54 59 L58 62 C51 74 36 82 20 82 C7 82 -3 77 -3 67 C-3 55 9 47 22 44 C12 42 9 38 10 32 C12 19 32 8 49 9 C65 9 70 21 59 31 C55 35 49 36 45 31 Z"/>
+    <!-- The 5 stands for a lowercase s, sharing the baseline of E and prit. -->
+    <path id="five" fill="#FF6B4A" d="M73 42 L104 42 L100 51 L78 51 L75 58 C88 53 101 59 95 71 C90 82 71 85 63 79 C56 74 62 67 68 69 C71 70 72 73 71 76 C76 80 84 74 84 67 C84 62 77 61 69 65 L66 63 Z"/>
+    <g transform="translate(44 0)">
+    <!-- p -->
+    <path fill-rule="evenodd" d="M60 54 C69 49 75 44 81 44 C86 44 86 48 84 54 C90 48 97 44 103 44 C118 44 114 64 103 74 C95 82 84 85 76 78 L70 96 L56 99 L72 53 L62 58 Z M79 70 C78 79 87 79 94 70 C100 62 102 51 98 51 C93 51 82 62 79 70 Z"/>
+    <!-- r -->
+    <path d="M112 80 L121 53 L114 57 L113 53 C120 48 127 44 132 44 C137 44 136 50 133 58 C140 48 145 44 151 44 C159 44 157 55 149 57 C146 57 145 55 144 53 C139 55 131 68 125 81 Z"/>
+    <!-- i and its dot -->
+    <path d="M155 68 L163 46 L177 44 L167 71 C166 75 171 75 183 63 L186 66 C177 77 168 82 161 82 C154 82 152 77 155 68 Z M170 28 C177 21 186 28 180 35 C173 42 164 35 170 28 Z"/>
+    <!-- t -->
+    <path d="M180 51 L182 46 L190 45 L196 30 L210 27 L203 45 L219 45 L216 50 L201 51 L194 70 C191 80 208 72 218 62 L221 65 C210 79 195 84 186 81 C180 79 178 75 181 68 L188 51 Z"/>
+    </g>
+  </g>
+</svg>
