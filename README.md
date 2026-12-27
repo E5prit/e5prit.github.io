@@ -8,7 +8,7 @@ Planned address: <https://e5prit.github.io/>
 
 ## Preview locally
 
-The site is plain HTML and CSS, with no build step. Open `index.html` in a browser, or serve the folder:
+The site is plain HTML, CSS, and JavaScript, with no build step. Open `index.html` in a browser, or serve the folder:
 
 ```sh
 python3 -m http.server 8000
@@ -20,8 +20,7 @@ Then visit <http://localhost:8000>.
 
 | Path | Contents |
 | --- | --- |
-| `index.html` | Page text and structure |
-| `style.css` | Colors and layout |
+| `index.html` | Page text, structure, and styles (the `<style>` block in the head) |
 | `assets/` | Logo and favicon |
 | `assets/fig/` | Paper figures as WebP, 2400 px wide, each with a 1200 px variant (`NAME-1200.webp`) |
 | `main.js` | Video loading, count-up of the headline numbers, per-task results, rollout gallery |
@@ -36,6 +35,7 @@ Then visit <http://localhost:8000>.
 - **Figures:** `teaser`, `framework`, `wam4d`, `rsi`, and `results` come from `figures/teaser.pdf`, `framework_v2.pdf`, `wam4d_v4.pdf`, `framework_rsi_v2.pdf`, and `results.pdf` of the paper. To refresh one: `pdftocairo -png -singlefile -scale-to-x 2400 -scale-to-y -1 IN.pdf out && cwebp -q 88 out.png -o assets/fig/NAME.webp`.
 - **Links:** replace a `<span>` in the `links` list with `<a href="URL">Paper</a>`.
 - **Video loading:** videos carry `data-src` and `data-poster` instead of `src`. `main.js` sets the poster one screen ahead, loads a clip only when it is on screen, downloads at most four gallery tiles at a time (two on phones, one on slow connections), and releases tiles that are far from the viewport. The gallery shows 12 clips at a time.
+- **Caching:** GitHub Pages lets browsers cache files for ten minutes. After editing `main.js`, change the `?v=` value of its `<script>` tag in `index.html` so that visitors do not run an old script with a new page.
 - **Media:** put web-ready files in `assets/`. Keep source footage in `raw/`, which Git ignores.
 
 ## Publish
