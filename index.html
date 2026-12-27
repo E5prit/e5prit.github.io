@@ -4,65 +4,356 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>E5prit: Explore, Envision, Execute, Evaluate, and Evolve in 4D for Robot-Use Agents</title>
-  <meta name="description" content="Project page of E5prit. Coming soon.">
+  <meta name="description" content="E5prit is a 4D-aware robot-use agent framework. A 4D world action model predicts the outcome of each action, and one 4D contract is checked on the predicted outcome before execution and on the actual outcome afterward.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="E5prit: Explore, Envision, Execute, Evaluate, and Evolve in 4D for Robot-Use Agents">
+  <meta property="og:description" content="A 4D-aware robot-use agent framework that checks one 4D contract before and after execution, and calls the LLM only when its program cannot resolve a violation.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero">
+  <nav class="nav" aria-label="Sections">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top">E<b>5</b>prit</a>
+      <ul>
+        <li><a href="#motivation">Motivation</a></li>
+        <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#citation">Citation</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
     <h1>
       <img class="logo" src="assets/logo.svg" width="375" height="103" alt="E5prit:">
       <span>Explore, Envision, Execute, Evaluate, and Evolve in 4D for Robot-Use Agents</span>
     </h1>
 
-    <!-- Authors and affiliations -->
-    <p class="authors">Authors coming soon</p>
+    <!-- Keep in step with authors.tex of the paper. -->
+    <p class="authors">
+      <span>Lingwei Dang<sup>1,2,3,*</sup></span>
+      <span>Yang Liu<sup>1,*</sup></span>
+      <span>Hanzhang Tu<sup>3</sup></span>
+      <span>Tianshun Han<sup>3</sup></span>
+      <span>Zhenhao Zhang<sup>3</sup></span>
+      <span>Zhanfeng Liao<sup>3</sup></span>
+      <span>Rong Zhang<sup>3</sup></span>
+      <span>Hongwen Zhang<sup>4</sup></span>
+      <span>Yuxiang Zhang<sup>5</sup></span>
+      <span>Wenbin Ning<sup>1,*</sup></span>
+      <span>Kaida Shi<sup>1</sup></span>
+      <span>Pang Xiao<sup>1</sup></span>
+      <span>Yibing Zhou<sup>1</sup></span>
+      <span>Wei Min<sup>1</sup></span>
+      <span>Yebin Liu<sup>3,&dagger;</sup></span>
+      <span>Qingyao Wu<sup>2,&dagger;</sup></span>
+    </p>
+    <p class="affiliations">
+      <span><sup>1</sup>ShadowAI</span>
+      <span><sup>2</sup>South China University of Technology</span>
+      <span><sup>3</sup>Tsinghua University</span>
+      <span><sup>4</sup>Beijing Normal University</span>
+      <span><sup>5</sup>Tianjin University</span>
+    </p>
+    <p class="inst" aria-hidden="true">
+      <img decoding="async" src="assets/inst/shadowai.png" width="462" height="160" alt="">
+      <img decoding="async" src="assets/inst/scut.png" width="708" height="160" alt="">
+      <img decoding="async" src="assets/inst/tsinghua.png" width="474" height="160" alt="">
+      <img decoding="async" src="assets/inst/bnu.png" width="727" height="160" alt="">
+      <img decoding="async" src="assets/inst/tju.png" width="526" height="160" alt="">
+    </p>
+    <p class="notes"><sup>*</sup>Work done during an internship at ShadowAI. <sup>&dagger;</sup>Corresponding authors.</p>
 
     <!-- When a link is ready, replace its span with <a href="URL">Paper</a>. -->
     <ul class="links">
       <li><span>Paper <small>soon</small></span></li>
       <li><span>Code <small>soon</small></span></li>
-      <li><span>Video <small>soon</small></span></li>
+      <li><a class="ghost" href="#citation">BibTeX</a></li>
     </ul>
   </header>
 
-  <!-- To fill a section, replace its <div class="slot"> with text, a <figure>, or a <video>. -->
   <main>
-    <section id="overview" aria-label="Overview">
-      <div class="slot wide">Overview video coming soon</div>
+    <section class="reel" aria-label="Rollouts">
+      <ul>
+        <li><video data-tile data-poster="assets/rollouts/t_rua_hang_mugs_1.jpg" data-src="assets/rollouts/t_rua_hang_mugs_1.mp4" width="320" height="240" aria-label="Hang mugs"></video><span>Hang mugs</span></li>
+        <li><video data-tile data-poster="assets/rollouts/t_rua_fold_clothes_1.jpg" data-src="assets/rollouts/t_rua_fold_clothes_1.mp4" width="320" height="240" aria-label="Fold clothes"></video><span>Fold clothes</span></li>
+        <li><video data-tile data-poster="assets/rollouts/t_rua_make_toast_1.jpg" data-src="assets/rollouts/t_rua_make_toast_1.mp4" width="320" height="240" aria-label="Make toast"></video><span>Make toast</span></li>
+        <li><video data-tile data-poster="assets/rollouts/t_rua_play_xylophone_1.jpg" data-src="assets/rollouts/t_rua_play_xylophone_1.mp4" width="320" height="240" aria-label="Play xylophone"></video><span>Play xylophone</span></li>
+        <li><video data-tile data-poster="assets/rollouts/t_rua_organize_table_1.jpg" data-src="assets/rollouts/t_rua_organize_table_1.mp4" width="320" height="240" aria-label="Organize table"></video><span>Organize table</span></li>
+        <li><video data-tile data-poster="assets/rollouts/t_rua_pour_liquid_into_cup_1.jpg" data-src="assets/rollouts/t_rua_pour_liquid_into_cup_1.mp4" width="320" height="240" aria-label="Pour liquid into cup"></video><span>Pour liquid into cup</span></li>
+      </ul>
+      <p class="reel-note">Successful rollouts of E5prit-RUA on RoboDojo (head camera). <a href="#rollouts">All 34 tasks</a></p>
+    </section>
+
+    <section class="lead" aria-label="Summary">
+      <p>A robot-use agent should think only when its program can no longer proceed reliably. E5prit makes this decision in a shared 4D representation: one 4D contract is checked on the <em>predicted</em> outcome of an action before execution and on its <em>actual</em> outcome afterward.</p>
+      <ul class="stats">
+        <li>
+          <strong class="count">95.68</strong>
+          <span>RoboDojo score of E5prit-RUA, without benchmark practice</span>
+          <small>Previous best: 85.87</small>
+        </li>
+        <li>
+          <strong class="count">94.78</strong>
+          <span>RoboDojo score of E5prit-RSI, with benchmark practice</span>
+          <small>Previous best: 89.80</small>
+        </li>
+        <li>
+          <strong class="count">1.8%</strong>
+          <span>of test episodes in which E5prit-RSI calls the LLM</span>
+          <small>E5prit-RUA: 100%</small>
+        </li>
+      </ul>
+    </section>
+
+    <section id="motivation">
+      <h2>When should an agent think?</h2>
+      <div class="prose">
+        <p>Robot-use agents (RUAs) express task knowledge as editable programs, but they must act first and reflect afterward. In manipulation, such post-hoc evaluation can be too late: a mug may fall the moment it is released. Online RUAs therefore keep a large language model (LLM) in the loop throughout execution and pay for inference even when everything goes as planned. Offline RUAs deploy frozen programs, which can recover only from failures foreseen in advance.</p>
+        <p>We argue that an agent should think only when its program can no longer proceed on its own. Recognizing this moment requires checking each action both before and after execution, under the same physical criteria.</p>
+      </div>
+      <figure>
+        <a href="assets/fig/teaser.webp"><img loading="lazy" decoding="async" src="assets/fig/teaser.webp" srcset="assets/fig/teaser-1200.webp 1200w, assets/fig/teaser.webp 2400w" sizes="(max-width: 1020px) 100vw, 980px" width="2400" height="1020" alt="Left: a learned policy, an online agent, and an offline agent all learn that the mug falls only after releasing it. Right: E5prit predicts the fall with a 4D WAM, rejects the action, and succeeds with an alternative action."></a>
+        <figcaption><b>When to think, illustrated by hanging a mug.</b> <em>Left:</em> existing paradigms learn that the mug falls only after releasing it, whether they use no LLM, call it at every step, or call it only during development. <em>Right:</em> E5prit uses a 4D world action model (WAM) to predict the outcome of an action, and checks the same 4D contract on this predicted outcome before execution and on the actual outcome afterward. <em>Bottom:</em> both E5prit-RUA and E5prit-RSI call the LLM only when needed. Images and timelines are schematic.</figcaption>
+      </figure>
     </section>
 
     <section id="abstract">
       <h2>Abstract</h2>
-      <div class="slot">Coming soon</div>
+      <div class="prose">
+        <p>Robot-use agents (RUAs) express task knowledge as editable programs, but they lack a reliable way to anticipate and verify the physical consequences of their actions. As a result, they either keep a large language model (LLM) in the loop throughout execution, which is costly, or deploy frozen programs that can recover only from failures foreseen in advance. We argue that an agent should think only when its program can no longer proceed reliably, which requires evaluating each action both before and after execution. The key challenge is to establish a unified 4D physical representation in which the predicted and the actual outcomes can be evaluated under the same physical criteria. We present E5prit, a 4D-aware RUA framework that addresses this challenge with a 4D world action model (WAM). The 4D WAM jointly generates an action and predicts the resulting 4D state of the scene, in the same metric space as the actual state reached after execution. On this shared representation, we define the 4D contract, a set of physical criteria that each step of the program must satisfy. A Critic checks the contract on the predicted outcome before execution and on the actual outcome afterward, which allows the agent to reject actions likely to fail and to identify both execution failures and prediction errors. The LLM is thus invoked only when the program cannot resolve a violation on its own. These violations further drive recursive self-improvement (RSI), through which E5prit turns the experience gained from task execution into reusable skills and knowledge across episodes and tasks. Both with and without RSI, E5prit achieves state-of-the-art performance on RoboDojo.</p>
+      </div>
     </section>
 
     <section id="method">
       <h2>Method</h2>
-      <div class="slot tall">Coming soon</div>
+      <div class="prose">
+        <p>E5prit acts through executable programs, predicts the outcome of an action with a 4D WAM, and checks the predicted and the actual outcomes against the same 4D contract. Its five stages are <em>explore</em>, <em>envision</em>, <em>execute</em>, <em>evaluate</em>, and <em>evolve</em>.</p>
+      </div>
+
+      <h3><span class="num">1</span>One contract, two checks</h3>
+      <div class="prose">
+        <p>The agent maintains a <b>4D state</b>, a scene graph that records the position, size, and motion of each task object in a fixed world frame. A <b>4D contract</b> states what each step of the program must achieve, as a set of metric relations on this state. An LLM writes the contracts together with the program, but checking them needs no LLM and can thus run at every step.</p>
+        <p>Within an episode, the program explores the scene to update its 4D state and envisions the outcome of a proposed action with the 4D WAM. A <b>Critic</b> checks the contract on this prediction, and the program executes the generated action only if the prediction passes; otherwise, it executes a motion primitive computed from the measured state. The Critic then evaluates the actual outcome against the same contract. The LLM is called as a <b>Repairer</b> only when the contract is violated and the program has no recovery left.</p>
+      </div>
+      <figure>
+        <a href="assets/fig/framework.webp"><img loading="lazy" decoding="async" src="assets/fig/framework.webp" srcset="assets/fig/framework-1200.webp 1200w, assets/fig/framework.webp 2400w" sizes="(max-width: 1020px) 100vw, 980px" width="2400" height="997" alt="The program loop: explore, envision, execute, and evaluate, with a Critic that checks the 4D contract on the predicted and the actual outcomes, and a Repairer that is called when the program cannot recover."></a>
+        <figcaption><b>The program loop of E5prit within an episode.</b> Colors show who acts: LLM agents (red), programs that run without an LLM (blue), and the 4D world model (gold). E5prit-RUA and E5prit-RSI run the same loop. Images are schematic.</figcaption>
+      </figure>
+
+      <h3><span class="num">2</span>4D world action model</h3>
+      <div class="prose">
+        <p>To check an action before execution, the agent must predict its outcome in the same form as the measured state. A <b>4D geometry autoencoder (4D GAE)</b> encodes multi-view images into compact tokens with metric 3D positions, and separates where a surface is, what it looks like, and how it moves. A lightweight <b>4D WAM</b> first generates an action chunk and then predicts how each token responds to it: a 4D point response head mixes staying static with moving rigidly with a gripper, and adds a residual for the remaining motion.</p>
+      </div>
+      <figure>
+        <a href="assets/fig/wam4d.webp"><img loading="lazy" decoding="async" src="assets/fig/wam4d.webp" srcset="assets/fig/wam4d-1200.webp 1200w, assets/fig/wam4d.webp 2400w" sizes="(max-width: 1020px) 100vw, 980px" width="2400" height="974" alt="Left: the 4D GAE turns backbone features into 4D tokens with metric positions, content latents, and motion latents. Right: the 4D WAM denoises an action chunk and predicts the displacement of every token."></a>
+        <figcaption><b>Architecture of the 4D GAE and the 4D WAM.</b> <em>Left:</em> the 4D GAE turns the features of a frozen geometry backbone into 4D tokens. <em>Top right:</em> the 4D WAM pools the tokens around the two grippers into a 4D context and adds it to an action transformer, which denoises the action chunk. <em>Bottom right:</em> the 4D point response head converts the predicted chunk into the rigid motion of the arms by forward kinematics, and predicts the displacement of every token.</figcaption>
+      </figure>
+
+      <h3><span class="num">3</span>Recursive self-improvement</h3>
+      <div class="prose">
+        <p>A repair made by the LLM benefits only the current episode. The <em>evolve</em> stage turns it into lasting experience. Comparing the predicted and the actual verdicts in recorded 4D traces reveals not only that a step failed but also why. Guided by this diagnosis, a <b>Thinker</b> proposes revisions, which <b>Engineers</b> implement as candidate programs. The strongest candidate is promoted only if it passes a gate on separate validation layouts, and is then stored in the experience library.</p>
+      </div>
+      <figure>
+        <a href="assets/fig/rsi.webp"><img loading="lazy" decoding="async" src="assets/fig/rsi.webp" srcset="assets/fig/rsi-1200.webp 1200w, assets/fig/rsi.webp 2400w" sizes="(max-width: 1020px) 100vw, 980px" width="2400" height="732" alt="In each round, a Thinker proposes revisions, Engineers implement candidate programs, the candidates are tested on practice layouts, and the strongest candidate is stored in the experience library if it passes the Dev-Val gate."></a>
+        <figcaption><b>Recursive self-improvement in E5prit-RSI.</b> In each round, a Thinker proposes <i>m</i> revisions and Engineers implement them as candidate programs, which are tested on <i>n</i> practice layouts with the program loop above. The strongest candidate is promoted only if it passes the Dev-Val gate. Trial results are schematic.</figcaption>
+      </figure>
+
+      <div class="table-wrap narrow">
+        <p class="cap"><b>The experience library.</b> The last column shows when E5prit-RSI revises each layer. E5prit-RUA only reads the general layers.</p>
+        <div class="scroll">
+        <table class="lib">
+          <thead><tr><th></th><th>Layer</th><th>Example</th><th>Revised when</th></tr></thead>
+          <tbody>
+            <tr class="group"><th colspan="4">General: E5prit-RUA and E5prit-RSI</th></tr>
+            <tr><td>L1</td><td>Primitive skills</td><td>Release an object only once it is supported</td><td>A repair applies beyond one task</td></tr>
+            <tr><td>L2</td><td>Tool pool</td><td>Triangulation, inverse kinematics</td><td>An object cannot be located or reached</td></tr>
+            <tr><td>L3</td><td>WAM reliability</td><td>Reliable for folding cloth but not for sweeping blocks</td><td>Predicted and actual verdicts differ</td></tr>
+            <tr class="group"><th colspan="4">Specific: E5prit-RSI only</th></tr>
+            <tr><td>L4</td><td>Hardware properties</td><td>Gripper limits measured on the platform</td><td>An error recurs across tasks</td></tr>
+            <tr><td>L5</td><td>Task programs</td><td>The promoted program of each task</td><td>A candidate passes the gate</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <h3><span class="num">4</span>Two variants</h3>
+      <div class="pair">
+        <div class="card">
+          <h4>E5prit-RUA <small>without practice</small></h4>
+          <p>Attempts each task directly. In each episode, it starts from the general layers of the experience library (L1 to L3), writes a program online, and carries nothing over to the next episode.</p>
+        </div>
+        <div class="card">
+          <h4>E5prit-RSI <small>with practice</small></h4>
+          <p>Adds the <em>evolve</em> stage. It refines its programs through practice on the benchmark across episodes and tasks, and deploys them frozen. A repair at test time serves the current episode alone.</p>
+        </div>
+      </div>
     </section>
 
     <section id="results">
-      <h2>Results</h2>
-      <div class="pair">
-        <div>
-          <h3>Simulation</h3>
-          <div class="slot tall">Coming soon</div>
+      <h2>Results on RoboDojo</h2>
+      <div class="prose">
+        <p>We run all 34 tasks of the RoboDojo agent track, which cover generalization, long-horizon execution, precision, and memory. Our methods are evaluated locally with the official tasks, simulator, and metrics. We report success rate (SR) and score, where score also credits partial progress.</p>
+      </div>
+
+      <h3>Comparison with public entries</h3>
+      <div class="prose">
+        <p>E5prit-RUA reaches a score of 95.68, ahead of the previous best method without practice, HERON-WorldRUA (85.87). E5prit-RSI reaches 94.78, ahead of HexaShell (89.80), the previous best among methods that also practice on the benchmark. As a standalone policy, the 4D WAM reaches 36.42 and outperforms the public learned policies listed below.</p>
+      </div>
+      <div class="table-wrap">
+        <p class="cap"><b>Results on RoboDojo.</b> Success rate (SR) and score are reported in percent, grouped by evaluation setting, with the best result in each group in bold. Public entries are taken from the official leaderboard, where an asterisk marks agents outside the standard agent-track rules.</p>
+        <div class="scroll">
+        <table class="num-table">
+          <thead>
+            <tr><th rowspan="2" scope="col">Method</th><th colspan="2" scope="colgroup">Generalization</th><th colspan="2" scope="colgroup">Long-horizon</th><th colspan="2" scope="colgroup">Precision</th><th colspan="2" scope="colgroup">Memory</th><th colspan="2" scope="colgroup">Average</th></tr>
+            <tr class="subhead"><th>SR</th><th>Score</th><th>SR</th><th>Score</th><th>SR</th><th>Score</th><th>SR</th><th>Score</th><th>SR</th><th>Score</th></tr>
+          </thead>
+          <tbody>
+            <tr class="group"><th colspan="11">Learned policies (VLAs and WAMs)</th></tr>
+            <tr><th scope="row">Fast-WAM</th><td>1.11</td><td>2.34</td><td>5.17</td><td>9.14</td><td>0.00</td><td>1.96</td><td>3.44</td><td>3.55</td><td>2.43</td><td>4.25</td></tr>
+            <tr><th scope="row">X-WAM</th><td>3.33</td><td>7.39</td><td>9.08</td><td>17.47</td><td>1.83</td><td>6.72</td><td>4.67</td><td>6.32</td><td>4.73</td><td>9.48</td></tr>
+            <tr><th scope="row"><span class="math">π</span><sub>0.5</sub></th><td>8.17</td><td>13.38</td><td>14.67</td><td>23.54</td><td>5.50</td><td>12.40</td><td>4.67</td><td>5.89</td><td>8.25</td><td>13.80</td></tr>
+            <tr><th scope="row">OpenWAM-<span class="math">α</span></th><td>14.84</td><td>20.71</td><td>25.33</td><td>34.93</td><td>9.25</td><td>18.45</td><td>9.11</td><td>10.41</td><td>14.63</td><td>21.13</td></tr>
+            <tr><th scope="row">GalaxeaVLA (G0.5)</th><td>12.83</td><td>18.46</td><td><b>32.25</b></td><td><b>44.12</b></td><td><b>20.42</b></td><td>28.25</td><td>7.33</td><td>8.61</td><td>18.21</td><td>24.86</td></tr>
+            <tr class="ours"><th scope="row"><b>4D WAM (ours)</b></th><td><b>20.00</b></td><td><b>25.21</b></td><td>22.50</td><td>35.19</td><td>18.75</td><td><b>28.44</b></td><td><b>56.67</b></td><td><b>56.83</b></td><td><b>29.48</b></td><td><b>36.42</b></td></tr>
+            <tr class="group"><th colspan="11">Robot-use agents under standard agent-track rules</th></tr>
+            <tr><th scope="row">GPT-6 Astra (official baseline)</th><td>30.50</td><td>33.36</td><td>8.25</td><td>21.45</td><td>4.00</td><td>12.65</td><td>38.67</td><td>43.04</td><td>20.36</td><td>27.63</td></tr>
+            <tr><th scope="row">ActBridge v1.0</th><td>25.00</td><td>31.54</td><td>10.75</td><td>41.20</td><td>14.75</td><td>28.22</td><td>66.33</td><td>72.95</td><td>29.21</td><td>43.48</td></tr>
+            <tr><th scope="row">Riemann-RUA</th><td>40.67</td><td>47.62</td><td>44.50</td><td>63.97</td><td>67.50</td><td>71.60</td><td>64.67</td><td>65.43</td><td>54.34</td><td>62.16</td></tr>
+            <tr><th scope="row">SOLVE-Base</th><td>63.67</td><td>68.86</td><td>62.75</td><td>72.58</td><td>59.00</td><td>64.67</td><td>92.67</td><td>93.00</td><td>69.52</td><td>74.78</td></tr>
+            <tr><th scope="row">KnowinAgent-Uni Lite</th><td>79.33</td><td>81.84</td><td>83.75</td><td>86.76</td><td>81.00</td><td>82.01</td><td>90.67</td><td>91.17</td><td>83.69</td><td>85.45</td></tr>
+            <tr><th scope="row">HERON-WorldRUA</th><td>73.50</td><td>77.05</td><td>80.50</td><td>87.20</td><td>79.25</td><td>81.23</td><td><b>98.00</b></td><td><b>98.00</b></td><td>82.81</td><td>85.87</td></tr>
+            <tr class="ours"><th scope="row"><b>E5prit-RUA (ours)</b></th><td><b>93.33</b></td><td><b>95.58</b></td><td><b>93.75</b></td><td><b>96.00</b></td><td><b>93.75</b></td><td><b>94.31</b></td><td>96.67</td><td>96.83</td><td><b>94.38</b></td><td><b>95.68</b></td></tr>
+            <tr class="group"><th colspan="11">Robot-use agents outside standard rules, e.g., with benchmark practice</th></tr>
+            <tr><th scope="row">BennuFork*</th><td>65.00</td><td>70.77</td><td>56.50</td><td>73.41</td><td>89.00</td><td>90.62</td><td>83.00</td><td>85.55</td><td>73.38</td><td>80.09</td></tr>
+            <tr><th scope="row">PyRUA-REAL*</th><td>55.33</td><td>60.65</td><td>73.00</td><td>84.62</td><td>92.00</td><td>93.04</td><td>86.67</td><td>87.35</td><td>76.75</td><td>81.42</td></tr>
+            <tr><th scope="row">Mibot-RUA*</th><td>69.84</td><td>75.07</td><td>77.00</td><td>87.09</td><td>73.50</td><td>76.39</td><td>97.00</td><td>97.23</td><td>79.33</td><td>83.95</td></tr>
+            <tr><th scope="row">HyperBrain-RSI*</th><td>79.50</td><td>84.83</td><td>82.75</td><td>90.56</td><td>84.25</td><td>85.24</td><td>98.00</td><td>98.17</td><td>86.13</td><td>89.70</td></tr>
+            <tr><th scope="row">HexaShell*</th><td>80.00</td><td>83.72</td><td>86.75</td><td>89.71</td><td>84.00</td><td>86.44</td><td><b>99.33</b></td><td><b>99.33</b></td><td>87.52</td><td>89.80</td></tr>
+            <tr class="ours"><th scope="row"><b>E5prit-RSI* (ours)</b></th><td><b>87.33</b></td><td><b>89.26</b></td><td><b>90.26</b></td><td><b>95.49</b></td><td><b>98.75</b></td><td><b>99.03</b></td><td>95.00</td><td>95.32</td><td><b>92.83</b></td><td><b>94.78</b></td></tr>
+          </tbody>
+        </table>
         </div>
-        <div>
-          <h3>Real robot</h3>
-          <div class="slot tall">Coming soon</div>
+      </div>
+
+      <h3>Results for each task</h3>
+      <div class="prose">
+        <p>Select a task to watch a rollout and see how the standalone 4D WAM, E5prit-RUA, and E5prit-RSI perform on it. E5prit-RUA better handles unexpected scene variation, such as sweeping blocks and organizing a table, whereas E5prit-RSI leads when success requires tight motion calibration, such as inserting a key.</p>
+      </div>
+      <div class="explorer" id="explorer">
+        <div class="ex-tasks" id="ex-tasks"></div>
+        <div class="ex-view">
+          <figure class="ex-video">
+            <video id="ex-video" data-src="" width="320" height="240"></video>
+            <figcaption>A successful rollout of E5prit-RUA on this task (head camera).</figcaption>
+          </figure>
+          <div class="ex-panel">
+            <p class="ex-dim" id="ex-dim"></p>
+            <h4 id="ex-name"></h4>
+            <table class="ex-table">
+              <thead><tr><th scope="col">Method</th><th scope="col" colspan="2">Success rate (%)</th><th scope="col">Score</th><th scope="col">Time (s)</th></tr></thead>
+              <tbody id="ex-rows"></tbody>
+            </table>
+          </div>
         </div>
+        <p class="cap ex-cap"><b>Results for each task.</b> Success rate (SR) and score are reported in percent, and time is the mean per episode in seconds on the test layouts. Generalization tasks are averaged over their standard and randomized settings.</p>
+      </div>
+
+      <h3>Evolution gains and efficiency</h3>
+      <div class="prose">
+        <p>Across eight rounds, evolution raises the average success rate of E5prit-RSI from 60.25% to 92.83%. At deployment, E5prit-RSI runs more than six times faster than E5prit-RUA and calls the LLM in fewer than 2% of its test episodes. These savings come at an upfront cost: evolution requires a large token budget, so practice pays off for frequently repeated tasks.</p>
+      </div>
+      <figure>
+        <a href="assets/fig/results.webp"><img loading="lazy" decoding="async" src="assets/fig/results.webp" srcset="assets/fig/results-1200.webp 1200w, assets/fig/results.webp 2400w" sizes="(max-width: 1020px) 100vw, 980px" width="2400" height="720" alt="Three panels: average success rate and score across eight evolution rounds, success rate by dimension across rounds, and box plots of execution time per episode for E5prit-RUA and E5prit-RSI."></a>
+        <figcaption><b>Gains and efficiency of recursive self-improvement.</b> (a) Average success rate and score of E5prit-RSI across evolution rounds. Dotted lines mark the success rates of E5prit-RUA, HexaShell, and the top learned policy on the full leaderboard. (b) Success rate by dimension. Tasks with more than eight rounds are resampled to eight points, ending at the final frozen program. (c) Execution time per episode on the test layouts. Boxes show the median and quartiles across tasks, and whiskers show the full range.</figcaption>
+      </figure>
+      <div class="table-wrap narrow">
+        <p class="cap"><b>Runtime and LLM cost of E5prit-RUA versus E5prit-RSI.</b> The top block covers the test layouts. The bottom block averages over the tasks where E5prit-RSI still calls the Repairer, counting only its episodes with a call.</p>
+        <div class="scroll">
+        <table class="num-table">
+          <thead><tr><th></th><th scope="col">E5prit-RUA</th><th scope="col">E5prit-RSI</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mean time (s)</th><td>800</td><td><b>120</b></td></tr>
+            <tr><th scope="row">Median time (s)</th><td>754</td><td><b>89</b></td></tr>
+            <tr><th scope="row">Episodes with LLM calls (%)</th><td>100</td><td><b>1.8</b></td></tr>
+            <tr class="rule"><th scope="row">LLM calls per episode</th><td>43.3</td><td><b>1.2</b></td></tr>
+            <tr><th scope="row">Tokens per episode</th><td>2,240K</td><td><b>38.2K</b></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <h3 id="rollouts">Rollouts on all 34 tasks</h3>
+      <div class="prose">
+        <p>The gallery shows 125 successful rollouts that cover all 34 tasks of RoboDojo. The rollouts of E5prit-RUA come from development runs of the agent, and the rollouts of E5prit-RSI come from validation layouts during practice with intermediate programs. Select a clip to watch the full episode from the head camera and the two wrist cameras. Five episodes of E5prit-RSI that did not fully succeed are listed under failure cases; sweeping blocks, where many objects move at once, remains the most challenging task for the evolved programs.</p>
+      </div>
+      <div class="rollouts">
+        <div class="scroll">
+          <video id="ro-video" data-src="" width="960" height="240"></video>
+        </div>
+        <p class="cap ro-cap"><b id="ro-name"></b> <span id="ro-meta"></span> Left to right: head, left wrist, and right wrist cameras.</p>
+        <div class="wall-bar" id="wall-filters" role="group" aria-label="Filter rollouts">
+          <button type="button" data-f="all" aria-pressed="true">All tasks</button>
+          <button type="button" data-f="Generalization" aria-pressed="false">Generalization</button>
+          <button type="button" data-f="Long-horizon" aria-pressed="false">Long-horizon</button>
+          <button type="button" data-f="Precision" aria-pressed="false">Precision</button>
+          <button type="button" data-f="Memory" aria-pressed="false">Memory</button>
+          <button type="button" data-f="fail" aria-pressed="false">Failure cases</button>
+        </div>
+        <div class="wall" id="wall"></div>
+        <button type="button" class="wall-more" id="wall-more" hidden>Show more</button>
+      </div>
+
+      <h3>Ablation</h3>
+      <div class="prose">
+        <p>On six contact-rich tasks, the experience library and the rule-based 4D state account for most of the gain, and the 4D WAM further raises the average score from 78.1 to 92.8.</p>
+      </div>
+      <div class="table-wrap">
+        <p class="cap"><b>Ablation on six contact-rich tasks.</b> We report task scores as components are added cumulatively to a single-shot GPT-6.3 Astra program. The final row also reflects concurrent program refinements from the last evolution round.</p>
+        <div class="scroll">
+        <table class="num-table">
+          <thead><tr><th scope="col">Variant</th><th scope="col">Insert key</th><th scope="col">Make toast</th><th scope="col">Deposit coin</th><th scope="col">Fill pen holder</th><th scope="col">Hang mugs</th><th scope="col">Fold clothes</th><th scope="col">Average</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">4D WAM alone</th><td>13.5</td><td>10.0</td><td>6.0</td><td>34.5</td><td>6.5</td><td>47.0</td><td>19.6</td></tr>
+            <tr class="rule"><th scope="row">GPT-6.3 Astra program</th><td>12.5</td><td>4.2</td><td>20.0</td><td>8.3</td><td>11.7</td><td>16.7</td><td>12.2</td></tr>
+            <tr><th scope="row" class="sub">+ experience library</th><td>60.9</td><td>20.0</td><td>78.8</td><td>33.8</td><td>76.1</td><td>55.6</td><td>54.2</td></tr>
+            <tr><th scope="row" class="sub">+ rule-based 4D state</th><td>84.7</td><td>62.0</td><td>79.2</td><td>83.8</td><td>85.6</td><td>73.2</td><td>78.1</td></tr>
+            <tr class="ours"><th scope="row" class="sub"><b>+ 4D WAM (E5prit-RSI)</b></th><td><b>98.3</b></td><td><b>83.5</b></td><td><b>98.4</b></td><td><b>91.4</b></td><td><b>91.6</b></td><td><b>93.6</b></td><td><b>92.8</b></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="limitations">
+      <h2>Limitations</h2>
+      <div class="prose">
+        <p>Our evaluation is currently limited to simulation, and scenes in which many objects move at once, such as sweeping blocks, remain challenging for the evolved programs. In future work, we will improve the accuracy of 4D prediction, extend contracts to such multi-object interactions, and deploy E5prit on real robots.</p>
       </div>
     </section>
 
     <section id="citation">
       <h2>Citation</h2>
-      <!-- Replace with <pre><code>BibTeX entry</code></pre>. -->
-      <div class="slot">BibTeX coming soon</div>
+      <div class="bib">
+        <button type="button" id="copy" aria-label="Copy BibTeX">Copy</button>
+        <!-- Add the arXiv identifier once it is assigned. -->
+<pre><code id="bibtex">@article{dang2026e5prit,
+  title   = {E5prit: Explore, Envision, Execute, Evaluate, and Evolve in 4D for Robot-Use Agents},
+  author  = {Dang, Lingwei and Liu, Yang and Tu, Hanzhang and Han, Tianshun and Zhang, Zhenhao and Liao, Zhanfeng and Zhang, Rong and Zhang, Hongwen and Zhang, Yuxiang and Ning, Wenbin and Shi, Kaida and Xiao, Pang and Zhou, Yibing and Min, Wei and Liu, Yebin and Wu, Qingyao},
+  year    = {2026}
+}</code></pre>
+      </div>
     </section>
   </main>
 
-  <footer>E5prit project page</footer>
+  <footer>
+    <p>E5prit is pronounced /es&#712;pri&#720;/, after the French word <em>esprit</em>. The &ldquo;5&rdquo; denotes the five stages, each beginning with &ldquo;E&rdquo;.</p>
+  </footer>
+
+  <script id="rollout-data" type="application/json">[{"id":"rua_arrange_largest_number_1","name":"Arrange largest number","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_deposit_coin_1","name":"Deposit coin","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_stack_blocks_1","name":"Stack blocks","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_imitate_sorting_sequence_1","name":"Imitate sorting sequence","dim":"Memory","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_organize_table_1","name":"Organize table","dim":"Long-horizon","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_make_toast_1","name":"Make toast","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"randomized"},{"id":"rua_insert_tubes_1","name":"Insert tubes","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_sweep_blocks_1","name":"Sweep blocks","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"randomized"},{"id":"rua_swap_t_1","name":"Swap T","dim":"Memory","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_put_bottles_into_dustbin_1","name":"Put bottles into dustbin","dim":"Long-horizon","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_push_t_1","name":"Push T","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_pour_balls_into_vase_1","name":"Pour balls into vase","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_fill_pen_holder_1","name":"Fill pen holder","dim":"Long-horizon","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_fold_clothes_1","name":"Fold clothes","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"randomized"},{"id":"rua_fasten_screws_1","name":"Fasten screws","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_stack_bowls_1","name":"Stack bowls","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_match_and_pick_from_conveyor_1","name":"Match and pick from conveyor","dim":"Memory","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_play_stacking_toy_1","name":"Play stacking toy","dim":"Long-horizon","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_pack_objects_into_box_1","name":"Pack objects into box","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"randomized"},{"id":"rua_play_xylophone_1","name":"Play xylophone","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_classify_objects_1","name":"Classify objects","dim":"Long-horizon","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_swap_blocks_1","name":"Swap blocks","dim":"Memory","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_build_tower_1","name":"Build tower","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_sort_nesting_dolls_by_size_1","name":"Sort nesting dolls","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_cover_blocks_1","name":"Cover blocks","dim":"Memory","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_make_kong_1","name":"Make kong","dim":"Long-horizon","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_hang_mugs_1","name":"Hang mugs","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_insert_key_1","name":"Insert key","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_store_laptop_and_headphones_1","name":"Store laptop and headphones","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"randomized"},{"id":"rua_press_by_number_1","name":"Press by number","dim":"Memory","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_play_tic_tac_toe_1","name":"Play tic tac toe","dim":"Long-horizon","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_pour_liquid_into_cup_1","name":"Pour liquid into cup","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"randomized"},{"id":"rua_plug_in_charger_1","name":"Plug in charger","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_fill_egg_holder_1","name":"Fill egg holder","dim":"Long-horizon","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_arrange_largest_number_2","name":"Arrange largest number","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_stack_blocks_2","name":"Stack blocks","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_imitate_sorting_sequence_2","name":"Imitate sorting sequence","dim":"Memory","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rsi_organize_table_ok1","name":"Organize table","dim":"Long-horizon","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rsi_make_toast_ok1","name":"Make toast","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"randomized"},{"id":"rsi_sweep_blocks_ok1","name":"Sweep blocks","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"randomized"},{"id":"rua_push_t_2","name":"Push T","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_pour_balls_into_vase_2","name":"Pour balls into vase","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rsi_fill_pen_holder_ok1","name":"Fill pen holder","dim":"Long-horizon","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rua_fold_clothes_2","name":"Fold clothes","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_stack_bowls_2","name":"Stack bowls","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_match_and_pick_from_conveyor_2","name":"Match and pick from conveyor","dim":"Memory","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rsi_pack_objects_into_box_ok1","name":"Pack objects into box","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"randomized"},{"id":"rua_play_xylophone_2","name":"Play xylophone","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_build_tower_2","name":"Build tower","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_sort_nesting_dolls_by_size_2","name":"Sort nesting dolls","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_cover_blocks_2","name":"Cover blocks","dim":"Memory","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_make_kong_2","name":"Make kong","dim":"Long-horizon","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rsi_hang_mugs_ok1","name":"Hang mugs","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"randomized"},{"id":"rua_insert_key_2","name":"Insert key","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rsi_store_laptop_and_headphones_ok1","name":"Store laptop and headphones","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"randomized"},{"id":"rua_pour_liquid_into_cup_2","name":"Pour liquid into cup","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_fill_egg_holder_2","name":"Fill egg holder","dim":"Long-horizon","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_stack_blocks_3","name":"Stack blocks","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_organize_table_2","name":"Organize table","dim":"Long-horizon","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_make_toast_2","name":"Make toast","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_sweep_blocks_2","name":"Sweep blocks","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_pour_balls_into_vase_3","name":"Pour balls into vase","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_fill_pen_holder_2","name":"Fill pen holder","dim":"Long-horizon","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_fold_clothes_3","name":"Fold clothes","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"randomized"},{"id":"rua_pack_objects_into_box_2","name":"Pack objects into box","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_play_xylophone_3","name":"Play xylophone","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_build_tower_3","name":"Build tower","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_cover_blocks_3","name":"Cover blocks","dim":"Memory","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_make_kong_3","name":"Make kong","dim":"Long-horizon","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rsi_hang_mugs_ok2","name":"Hang mugs","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rua_insert_key_3","name":"Insert key","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_store_laptop_and_headphones_2","name":"Store laptop and headphones","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_pour_liquid_into_cup_3","name":"Pour liquid into cup","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"randomized"},{"id":"rua_fill_egg_holder_3","name":"Fill egg holder","dim":"Long-horizon","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_stack_blocks_4","name":"Stack blocks","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rsi_organize_table_ok2","name":"Organize table","dim":"Long-horizon","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rua_make_toast_3","name":"Make toast","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"randomized"},{"id":"rsi_sweep_blocks_ok2","name":"Sweep blocks","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rua_pour_balls_into_vase_4","name":"Pour balls into vase","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rsi_fill_pen_holder_ok2","name":"Fill pen holder","dim":"Long-horizon","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rua_fold_clothes_4","name":"Fold clothes","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rsi_pack_objects_into_box_ok2","name":"Pack objects into box","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rua_play_xylophone_4","name":"Play xylophone","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_build_tower_4","name":"Build tower","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_cover_blocks_4","name":"Cover blocks","dim":"Memory","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_make_kong_4","name":"Make kong","dim":"Long-horizon","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rsi_hang_mugs_ok3","name":"Hang mugs","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rua_insert_key_4","name":"Insert key","dim":"Precision","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rsi_store_laptop_and_headphones_ok2","name":"Store laptop and headphones","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rua_pour_liquid_into_cup_4","name":"Pour liquid into cup","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_organize_table_3","name":"Organize table","dim":"Long-horizon","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_make_toast_4","name":"Make toast","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_sweep_blocks_3","name":"Sweep blocks","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"randomized"},{"id":"rua_fill_pen_holder_3","name":"Fill pen holder","dim":"Long-horizon","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_pack_objects_into_box_3","name":"Pack objects into box","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"randomized"},{"id":"rsi_hang_mugs_ok4","name":"Hang mugs","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"randomized"},{"id":"rua_store_laptop_and_headphones_3","name":"Store laptop and headphones","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"randomized"},{"id":"rua_organize_table_4","name":"Organize table","dim":"Long-horizon","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rsi_sweep_blocks_ok3","name":"Sweep blocks","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rsi_fill_pen_holder_ok3","name":"Fill pen holder","dim":"Long-horizon","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rsi_pack_objects_into_box_ok3","name":"Pack objects into box","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rsi_hang_mugs_ok5","name":"Hang mugs","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"randomized"},{"id":"rsi_store_laptop_and_headphones_ok3","name":"Store laptop and headphones","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rua_sweep_blocks_4","name":"Sweep blocks","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_fill_pen_holder_4","name":"Fill pen holder","dim":"Long-horizon","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rua_pack_objects_into_box_4","name":"Pack objects into box","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rsi_hang_mugs_ok6","name":"Hang mugs","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rua_store_laptop_and_headphones_4","name":"Store laptop and headphones","dim":"Generalization","method":"E5prit-RUA","ok":true,"layout":"standard"},{"id":"rsi_sweep_blocks_ok4","name":"Sweep blocks","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"randomized"},{"id":"rsi_fill_pen_holder_ok4","name":"Fill pen holder","dim":"Long-horizon","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rsi_pack_objects_into_box_ok4","name":"Pack objects into box","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rsi_store_laptop_and_headphones_ok4","name":"Store laptop and headphones","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"randomized"},{"id":"rsi_sweep_blocks_ok5","name":"Sweep blocks","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"randomized"},{"id":"rsi_fill_pen_holder_ok5","name":"Fill pen holder","dim":"Long-horizon","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rsi_store_laptop_and_headphones_ok5","name":"Store laptop and headphones","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rsi_sweep_blocks_ok6","name":"Sweep blocks","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"randomized"},{"id":"rsi_fill_pen_holder_ok6","name":"Fill pen holder","dim":"Long-horizon","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rsi_store_laptop_and_headphones_ok6","name":"Store laptop and headphones","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rsi_sweep_blocks_ok7","name":"Sweep blocks","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rsi_fill_pen_holder_ok7","name":"Fill pen holder","dim":"Long-horizon","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rsi_sweep_blocks_ok8","name":"Sweep blocks","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rsi_fill_pen_holder_ok8","name":"Fill pen holder","dim":"Long-horizon","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rsi_sweep_blocks_ok9","name":"Sweep blocks","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rsi_sweep_blocks_ok10","name":"Sweep blocks","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rsi_sweep_blocks_ok11","name":"Sweep blocks","dim":"Generalization","method":"E5prit-RSI","ok":true,"layout":"standard"},{"id":"rsi_hang_mugs_fail","name":"Hang mugs","dim":"Generalization","method":"E5prit-RSI","ok":false,"layout":"randomized","score":40},{"id":"rsi_store_laptop_and_headphones_fail","name":"Store laptop and headphones","dim":"Generalization","method":"E5prit-RSI","ok":false,"layout":"standard","score":60},{"id":"rsi_pack_objects_into_box_fail","name":"Pack objects into box","dim":"Generalization","method":"E5prit-RSI","ok":false,"layout":"randomized","score":50},{"id":"rsi_sweep_blocks_fail","name":"Sweep blocks","dim":"Generalization","method":"E5prit-RSI","ok":false,"layout":"randomized","score":0},{"id":"rsi_make_toast_fail","name":"Make toast","dim":"Generalization","method":"E5prit-RSI","ok":false,"layout":"standard","score":50}]</script>
+  <script id="task-data" type="application/json">[{"id":"arrange_largest_number","clip":"rua_arrange_largest_number_1","name":"Arrange largest number","dim":"Generalization","wam":["15","30.2"],"rua":["100","100","639"],"rsi":["98","98.1","109"]},{"id":"fold_clothes","clip":"rua_fold_clothes_1","name":"Fold clothes","dim":"Generalization","wam":["45","47"],"rua":["90","92","775"],"rsi":["92","93.6","96"]},{"id":"hang_mugs","clip":"rua_hang_mugs_1","name":"Hang mugs","dim":"Generalization","wam":["0","6.5"],"rua":["100","100","1013"],"rsi":["86","91.6","116"]},{"id":"make_toast","clip":"rua_make_toast_1","name":"Make toast","dim":"Generalization","wam":["0","10"],"rua":["90","92.5","1026"],"rsi":["82","83.5","312"]},{"id":"pack_objects_into_box","clip":"rua_pack_objects_into_box_1","name":"Pack objects into box","dim":"Generalization","wam":["0","9"],"rua":["40","62.5","1300"],"rsi":["66","76.9","181"]},{"id":"pour_liquid_into_cup","clip":"rua_pour_liquid_into_cup_1","name":"Pour liquid into cup","dim":"Generalization","wam":["45","45"],"rua":["100","100","677"],"rsi":["96","96","30"]},{"id":"push_t","clip":"rua_push_t_1","name":"Push T","dim":"Generalization","wam":["0","0"],"rua":["100","100","744"],"rsi":["100","100","26"]},{"id":"sort_nesting_dolls_by_size","clip":"rua_sort_nesting_dolls_by_size_1","name":"Sort nesting dolls","dim":"Generalization","wam":["15","15"],"rua":["100","100","945"],"rsi":["98","98","81"]},{"id":"stack_blocks","clip":"rua_stack_blocks_1","name":"Stack blocks","dim":"Generalization","wam":["80","81.5"],"rua":["100","100","645"],"rsi":["100","100","58"]},{"id":"stack_bowls","clip":"rua_stack_bowls_1","name":"Stack bowls","dim":"Generalization","wam":["30","35.2"],"rua":["100","100","821"],"rsi":["96","96.6","102"]},{"id":"store_laptop_and_headphones","clip":"rua_store_laptop_and_headphones_1","name":"Store laptop and headphones","dim":"Generalization","wam":["10","23"],"rua":["100","100","1204"],"rsi":["90","92.8","141"]},{"id":"sweep_blocks","clip":"rua_sweep_blocks_1","name":"Sweep blocks","dim":"Generalization","wam":["0","0"],"rua":["100","100","838"],"rsi":["44","44","155"]},{"id":"classify_objects","clip":"rua_classify_objects_1","name":"Classify objects","dim":"Long-horizon","wam":["20","27"],"rua":["100","100","764"],"rsi":["98","98.8","143"]},{"id":"fill_egg_holder","clip":"rua_fill_egg_holder_1","name":"Fill egg holder","dim":"Long-horizon","wam":["0","2"],"rua":["60","75.5","859"],"rsi":["84.1","88.8","66"]},{"id":"fill_pen_holder","clip":"rua_fill_pen_holder_1","name":"Fill pen holder","dim":"Long-horizon","wam":["20","34.5"],"rua":["100","100","930"],"rsi":["84","91.4","137"]},{"id":"make_kong","clip":"rua_make_kong_1","name":"Make kong","dim":"Long-horizon","wam":["70","70"],"rua":["100","100","882"],"rsi":["100","100","72"]},{"id":"organize_table","clip":"rua_organize_table_1","name":"Organize table","dim":"Long-horizon","wam":["0","60"],"rua":["90","92.5","1038"],"rsi":["60","87","161"]},{"id":"play_stacking_toy","clip":"rua_play_stacking_toy_1","name":"Play stacking toy","dim":"Long-horizon","wam":["0","1"],"rua":["100","100","1005"],"rsi":["98","99.2","188"]},{"id":"play_tic_tac_toe","clip":"rua_play_tic_tac_toe_1","name":"Play tic tac toe","dim":"Long-horizon","wam":["0","8"],"rua":["100","100","669"],"rsi":["100","100","253"]},{"id":"put_bottles_into_dustbin","clip":"rua_put_bottles_into_dustbin_1","name":"Put bottles into dustbin","dim":"Long-horizon","wam":["70","79"],"rua":["100","100","543"],"rsi":["98","98.8","92"]},{"id":"build_tower","clip":"rua_build_tower_1","name":"Build tower","dim":"Precision","wam":["40","58"],"rua":["100","100","911"],"rsi":["100","100","106"]},{"id":"deposit_coin","clip":"rua_deposit_coin_1","name":"Deposit coin","dim":"Precision","wam":["0","6"],"rua":["100","100","561"],"rsi":["98","98.4","35"]},{"id":"fasten_screws","clip":"rua_fasten_screws_1","name":"Fasten screws","dim":"Precision","wam":["0","22"],"rua":["100","100","1032"],"rsi":["100","100","381"]},{"id":"insert_key","clip":"rua_insert_key_1","name":"Insert key","dim":"Precision","wam":["0","13.5"],"rua":["70","74.5","887"],"rsi":["98","98.3","31"]},{"id":"insert_tubes","clip":"rua_insert_tubes_1","name":"Insert tubes","dim":"Precision","wam":["50","68"],"rua":["100","100","570"],"rsi":["96","97.6","83"]},{"id":"play_xylophone","clip":"rua_play_xylophone_1","name":"Play xylophone","dim":"Precision","wam":["0","0"],"rua":["90","90","711"],"rsi":["100","100","36"]},{"id":"plug_in_charger","clip":"rua_plug_in_charger_1","name":"Plug in charger","dim":"Precision","wam":["10","10"],"rua":["100","100","709"],"rsi":["100","100","25"]},{"id":"pour_balls_into_vase","clip":"rua_pour_balls_into_vase_1","name":"Pour balls into vase","dim":"Precision","wam":["50","50"],"rua":["90","90","937"],"rsi":["98","98","106"]},{"id":"cover_blocks","clip":"rua_cover_blocks_1","name":"Cover blocks","dim":"Memory","wam":["100","100"],"rua":["80","81","434"],"rsi":["100","100","167"]},{"id":"imitate_sorting_sequence","clip":"rua_imitate_sorting_sequence_1","name":"Imitate sorting sequence","dim":"Memory","wam":["0","1"],"rua":["100","100","898"],"rsi":["78","79.9","272"]},{"id":"match_and_pick_from_conveyor","clip":"rua_match_and_pick_from_conveyor_1","name":"Match and pick from conveyor","dim":"Memory","wam":["80","80"],"rua":["100","100","698"],"rsi":["92","92","89"]},{"id":"press_by_number","clip":"rua_press_by_number_1","name":"Press by number","dim":"Memory","wam":["100","100"],"rua":["100","100","519"],"rsi":["100","100","136"]},{"id":"swap_t","clip":"rua_swap_t_1","name":"Swap T","dim":"Memory","wam":["30","30"],"rua":["100","100","450"],"rsi":["100","100","32"]},{"id":"swap_blocks","clip":"rua_swap_blocks_1","name":"Swap blocks","dim":"Memory","wam":["30","30"],"rua":["100","100","555"],"rsi":["100","100","71"]}]</script>
+  <script src="main.js" defer></script>
 </body>
 </html>
