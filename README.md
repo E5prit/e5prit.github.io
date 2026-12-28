@@ -2,7 +2,7 @@
 
 Project page for **E5prit: Explore, Envision, Execute, Evaluate, and Evolve in 4D for Robot-Use Agents**.
 
-Text, figures, and numbers follow the paper (`../E5prit_Arxiv`). The paper and code links are placeholders until they are released.
+Text, figures, and numbers follow the paper (`../E5prit_Arxiv`). The paper link serves `assets/E5prit.pdf`, a copy of `main.pdf` of the paper (refresh it with `cp ../E5prit_Arxiv/main.pdf assets/E5prit.pdf`). The code link is a placeholder until the code is released.
 
 Planned address: <https://e5prit.github.io/>
 
